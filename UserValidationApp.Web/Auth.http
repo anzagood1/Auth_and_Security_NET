@@ -1,0 +1,32 @@
+# Set Jwt__SigningKey to a unique secret of at least 32 bytes and configure
+# ConnectionStrings__DefaultConnection before starting the application.
+# Apply the Identity schema with: dotnet ef database update
+
+@baseUrl = http://localhost:5026
+@accessToken = paste-token-here
+
+### Register a user and receive a bearer token
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "ChangeThis!Password123"
+}
+
+### Log in
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "ChangeThis!Password123"
+}
+
+### Read the authenticated user (replace the token)
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{accessToken}}
+
+### Admin-only placeholder route (requires an account assigned the admin role)
+GET {{baseUrl}}/api/admin
+Authorization: Bearer {{accessToken}}

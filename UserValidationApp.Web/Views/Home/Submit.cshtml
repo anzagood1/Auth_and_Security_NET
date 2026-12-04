@@ -1,0 +1,15 @@
+@model UserValidationApp.Web.Models.UserRegistrationViewModel
+
+<form asp-action="Submit" asp-controller="Home" method="post">
+    @Html.AntiForgeryToken()
+
+    <label asp-for="Username">Username:</label>
+    <input asp-for="Username" type="text" maxlength="100" required />
+    <span asp-validation-for="Username"></span>
+
+    <label asp-for="Email">Email:</label>
+    <input asp-for="Email" type="email" maxlength="100" required />
+    <span asp-validation-for="Email"></span>
+
+    <button type="submit">Submit</button>
+</form>
